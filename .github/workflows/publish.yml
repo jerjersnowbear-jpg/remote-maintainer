@@ -1,0 +1,44 @@
+# Tests every push to main. Once the repository is public, it also publishes the miniapp to GitHub Pages.
+# One-time setup, after making it public: Settings, Pages, Source: GitHub Actions. Then run this workflow once.
+name: Test and publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test
+      - run: bun run pack
+      - run: bun run sim
+      - name: Add the install page and the simulator
+        run: |
+          cp site/index.html build/index.html
+          mkdir -p build/try
+          cp sim/dist/index.html build/try/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
+  publish:
+    needs: test
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

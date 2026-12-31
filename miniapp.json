@@ -1,0 +1,56 @@
+{
+  "$schema": "./node_modules/@mentra/miniapp-cli/schema/miniapp.schema.json",
+  "packageName": "io.github.jerjersnowbear_jpg.remotemaintainer",
+  "version": "0.1.0",
+  "name": "Remote Maintainer",
+  "description": "Hands-free troubleshooting. The glasses read each step, take your answers and readings by voice, keep a photo record, and call an expert who sees what you see.",
+  "icon": "icon.png",
+  "type": "standard",
+  "minHostVersion": "3.5.0",
+  "entry": {
+    "background": "background/index.js",
+    "ui": "ui/index.html"
+  },
+  "permissions": [
+    {
+      "type": "MICROPHONE",
+      "description": "Hears your answers and commands while a job is open"
+    },
+    {
+      "type": "CAMERA",
+      "description": "Takes photos for the job record and shows your view on expert calls"
+    },
+    {
+      "type": "PHONE_CAMERA",
+      "required": false,
+      "description": "Takes photos with the phone when no glasses are connected"
+    }
+  ],
+  "hardwareRequirements": [
+    {
+      "type": "MICROPHONE",
+      "level": "REQUIRED",
+      "description": "Voice commands"
+    },
+    {
+      "type": "CAMERA",
+      "level": "OPTIONAL",
+      "description": "Photos and expert calls"
+    },
+    {
+      "type": "SPEAKER",
+      "level": "OPTIONAL",
+      "description": "Reads the steps aloud"
+    },
+    {
+      "type": "BUTTON",
+      "level": "OPTIONAL",
+      "description": "Short press moves on, long press takes a photo"
+    },
+    {
+      "type": "DISPLAY",
+      "level": "OPTIONAL",
+      "description": "Shows the current step on glasses with a screen"
+    }
+  ]
+}

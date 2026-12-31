@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Remote Maintainer simulator</title>
+<meta name="claude:search" content="A working simulator of Remote Maintainer, a hands-free troubleshooting app for smart glasses. You start an example job, answer the glasses by tapping phrases or typing them, enter meter readings, take photos, place a pretend expert call and read the job record. The phone app fills the page with a panel of simulated glasses beside or below it.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>/*APP_CSS*/</style>
+<style>
+.app { min-height: 100%; padding-bottom: 268px !important; }
+.app.gone { padding-bottom: 80px !important; }
+#glasses { position: fixed; inset: auto 0 0 0; background: #0b0f11; color: #f1f4f5; border-top: 1px solid #2b3438; z-index: 5; display: flex; flex-direction: column; gap: 9px; padding: 10px 14px 14px; font-size: 16px; max-height: 62vh; }
+#glasses header { display: flex; align-items: center; gap: 8px; }
+#glasses h2 { font-size: 16px; margin: 0; margin-right: auto; }
+#glasses header button { background: none; border: 0; color: #c2cdd1; min-height: 44px; padding: 0 8px; font-size: 15px; }
+#said { min-height: 46px; max-height: 70px; overflow-y: auto; line-height: 1.4; }
+#said.talking::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #fff; margin-right: 8px; animation: talk .8s ease-in-out infinite alternate; }
+@keyframes talk { from { opacity: .25 } to { opacity: 1 } }
+#phrases { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+#phrases button { flex: none; min-height: 44px; border-radius: 22px; border: 0; padding: 0 16px; background: #f1f4f5; color: #12181b; font-weight: 600; }
+#phrases button.other { background: #242d31; color: #f1f4f5; font-weight: 400; }
+#sayit { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; }
+#sayit input { min-height: 46px; background: #1a2124; border-color: #333e44; color: #f1f4f5; font-size: 16px; padding: 8px 12px; }
+#sayit button { min-height: 46px; border-radius: 12px; border: 0; background: #242d31; color: #f1f4f5; padding: 0 12px; font-size: 15px; }
+#glasses.small > :not(header) { display: none; }
+#record { position: fixed; inset: 0; background: #fff; color: #15191b; z-index: 9; overflow: auto; display: none; }
+#record.open { display: block; }
+#record > button { position: sticky; top: 0; width: 100%; min-height: 54px; border: 0; background: #12181b; color: #fff; font-weight: 600; z-index: 1; }
+@media (min-width: 900px) {
+  .app, .app.gone { padding-bottom: 0 !important; margin-right: 380px; min-height: 100vh; }
+  #glasses { inset: 0 0 0 auto; width: 380px; border-top: 0; max-height: none; padding: 22px; gap: 16px; }
+  #phrases { flex-wrap: wrap; overflow: visible; }
+  #said { max-height: none; min-height: 90px; font-size: 19px; }
+  #small { display: none; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<aside id="glasses" aria-label="Simulated glasses">
+  <header><h2>Simulated glasses</h2><button type="button" id="sound">Sound on</button><button type="button" id="small">Hide</button></header>
+  <p id="said" aria-live="polite">Pick a job and start it. The glasses will read the steps here.</p>
+  <div id="phrases"></div>
+  <form id="sayit"><input id="words" aria-label="Say something else" placeholder="Say something else" autocomplete="off"><button type="button" id="press">Press</button><button type="button" id="hold">Hold</button></form>
+</aside>
+<div id="record" role="dialog" aria-label="Shared file"><button type="button" id="closeRecord">Close</button><div id="page"></div></div>
+<script>/*APP_JS*/</script>
+</body>
+</html>

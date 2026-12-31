@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Remote Maintainer</title>
+<style>
+body{margin:0;background:#0a5796;color:#fff;font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:40px 22px;display:grid;gap:18px;justify-items:start}
+img{width:96px;height:96px;border-radius:22px;border:2px solid #fff}
+h1{font-size:38px;line-height:1.08;margin:0}p{margin:0}
+a.big{background:#fff;color:#12181b;font-weight:700;font-size:21px;text-decoration:none;border-radius:12px;padding:18px 26px}
+a{color:#fff}code{overflow-wrap:anywhere;background:#083f6e;border-radius:8px;padding:8px 12px;display:block}
+</style>
+</head>
+<body>
+<main>
+<img src="icon.png" alt="">
+<h1>Remote Maintainer</h1>
+<p>Hands-free troubleshooting for smart glasses. You need the Mentra App, version 3.5 or later, on this phone.</p>
+<a class="big" id="open" href="#">Install in the Mentra App</a>
+<p>If that does not open, copy this address into "Add a miniapp" in the Mentra App:</p>
+<code id="address"></code>
+<p><a href="try/">Try it here first, with simulated glasses</a></p>
+<p>The starter procedures are examples. They do not come from a technical manual.</p>
+</main>
+<script>
+const address = new URL("./", location.href).href
+document.getElementById("address").textContent = address
+document.getElementById("open").href = "https://apps.mentraglass.com/open?url=" + encodeURIComponent(address)
+</script>
+</body>
+</html>
