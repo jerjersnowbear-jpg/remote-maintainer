@@ -1,5 +1,5 @@
 import {useEffect, useState, type ReactNode} from "react"
-import {MiniappHeader} from "@mentra/miniapp/ui"
+import {MiniappHeader, useHistoryState} from "@mentra/miniapp/ui"
 import type {AppState, CallView, Command, StepView} from "../shared/channels"
 import {clock} from "../shared/format"
 import {TIER_NAME, type Job, type Tier} from "../shared/types"
@@ -122,7 +122,8 @@ function Reading({step}: {step: StepView}) {
 }
 
 function Tools({state, step}: {state: AppState; step: StepView}) {
-  const [open, setOpen] = useState<"note" | "call" | "more" | null>(null)
+  // In the history, so the phone's back gesture closes the drawer before it leaves the job.
+  const [open, setOpen] = useHistoryState<"note" | "call" | "more" | null>("drawer", null)
   const toggle = (name: "note" | "call" | "more") => setOpen(open === name ? null : name)
   const tool = (icon: IconName, name: string, onClick: () => void, props: {disabled?: boolean; pressed?: boolean} = {}) => (
     <button type="button" disabled={props.disabled} aria-expanded={props.pressed} onClick={onClick}>
